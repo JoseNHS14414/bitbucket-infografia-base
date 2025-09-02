@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Bitbucket - Guía para Desarrolladores</title>
+    <style>
+        :root {
+            --primary: #0052cc;
+            --secondary: #172b4d;
+            --accent: #ff5630;
+            --light: #f4f5f7;
+            --dark: #091e42;
+            --success: #36b37e;
+            --warning: #ffab00;
+            --info: #6554c0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .card h3 {
+            color: var(--secondary);
+            margin: 15px 0 10px;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            color: var(--success);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .step {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            text-align: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        code {
+            background: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: var(--secondary);
+        }
+        
+        .command {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .note {
+            background: #fff4e5;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .highlight {
+            background: #e6f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--info);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--secondary);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🐙</div>
+            <h1>Bitbucket - Guía para Desarrolladores</h1>
+            <p class="subtitle">Plataforma de alojamiento de repositorios para equipos de desarrollo</p>
+        </header>
+        
+        <div class="content">
+            <div class="card">
+                <h2>¿Qué es Bitbucket?</h2>
+                <p>Bitbucket es una plataforma de alojamiento de repositorios de código basada en la nube, diseñada principalmente para la colaboración en equipos de desarrollo de software.</p>
+                
+                <h3>Características clave:</h3>
+                <ul class="feature-list">
+                    <li>Alojamiento en la nube con seguridad y colaboración en tiempo real</li>
+                    <li>Seguridad robusta con certificación Soc 2 Tipo 2</li>
+                    <li>Soporte para Git y Mercurial</li>
+                    <li>Repositorios privados ilimitados (incluso en plan free)</li>
+                    <li>Integración con el ecosistema Atlassian (Jira, Confluence, Trello)</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Primeros Pasos</h2>
+                <h3>Crear una cuenta</h3>
+                <div class="step">
+                    <span class="step-number">1</span>
+                    Ve a la página de Bitbucket
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    Haz clic en "Get started for free"
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    Completa tus datos en el registro de Atlassian
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    Verifica tu cuenta mediante correo electrónico
+                </div>
+                
+                <h3>Crear tu primer repositorio</h3>
+                <div class="step">
+                    <span class="step-number">1</span>
+                    Haz clic en "Create repository"
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    Completa la información:
+                    <ul>
+                        <li><strong>Repository name:</strong> Nombre del proyecto</li>
+                        <li><strong>Access level:</strong> Privado/Público</li>
+                        <li><strong>Version control system:</strong> Git o Mercurial</li>
+                    </ul>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    Opcional: Inicializar con README.md o .gitignore
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    Haz clic en "Create repository"
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Flujo de Trabajo Básico</h2>
+                
+                <h3>Configuración inicial (una vez por máquina)</h3>
+                <div class="command">
+                    git config --global user.name "Tu Nombre Apellido"<br>
+                    git config --global user.email "tu_correo@example.com"
+                </div>
+                
+                <h3>Ciclo para subir archivos</h3>
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <strong>Clonar el repositorio:</strong>
+                    <div class="command">
+                        git clone https://tu_usuario@bitbucket.org/tu_usuario/nombre_repo.git
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <strong>Añadir archivos al staging:</strong>
+                    <div class="command">
+                        git add .<br>
+                        git add nombre_carpeta/*<br>
+                        git status <!-- Para revisar el estado -->
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <strong>Confirmar cambios (commit):</strong>
+                    <div class="command">
+                        git commit -m "Mensaje descriptivo del cambio"
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <strong>Subir cambios (push):</strong>
+                    <div class="command">
+                        git push origin master <!-- o main u otra rama -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Autenticación Segura</h2>
+                <div class="note">
+                    <strong>Nota importante:</strong> Desde marzo de 2022, Bitbucket ya no permite usar la contraseña de tu cuenta para autenticación HTTPS. Debes usar Contraseñas de Aplicación.
+                </div>
+                
+                <h3>Crear contraseñas de aplicación:</h3>
+                <div class="step">
+                    <span class="step-number">1</span>
+                    Ve a tu avatar > Personal settings > App passwords
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    Haz clic en "Create app password"
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    Asigna nombre y permisos (Repositories: Read y Write)
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    Copia y guarda la contraseña generada (no se volverá a mostrar)
+                </div>
+                
+                <p><strong>Cómo usarla:</strong> Al clonar o hacer push, usa esta contraseña en lugar de la de tu cuenta.</p>
+            </div>
+            
+            <div class="card">
+                <h2>Colaboración y Permisos</h2>
+                <p>El punto fuerte de Bitbucket es el trabajo en equipo.</p>
+                
+                <h3>Gestión de usuarios:</h3>
+                <ul>
+                    <li>Invitar colaboradores desde la configuración del proyecto</li>
+                    <li>Añadir por nombre de usuario o email</li>
+                </ul>
+                
+                <h3>Asignar roles:</h3>
+                <ul>
+                    <li><strong>Administrador:</strong> Control total</li>
+                    <li><strong>Desarrollador:</strong> Puede escribir en el repositorio</li>
+                    <li><strong>Lector:</strong> Solo acceso de lectura</li>
+                </ul>
+                
+                <h3>Permisos de rama (Branch Permissions):</h3>
+                <div class="highlight">
+                    <strong>Ventaja exclusiva:</strong> Bitbucket permite restringir acceso a ramas específicas de forma gratuita en todos sus planes.
+                </div>
+                <p>Ideal para proteger la rama principal (master/main) y controlar quién puede fusionar código.</p>
+            </div>
+            
+            <div class="card">
+                <h2>Funciones Avanzadas</h2>
+                
+                <h3>Importar repositorios existentes</h3>
+                <p>Bitbucket permite importar desde:</p>
+                <ul>
+                    <li>Git</li>
+                    <li>Codeplex</li>
+                    <li>GoogleCode</li>
+                    <li>SVN</li>
+                </ul>
+                
+                <h3>Integración con ecosistema Atlassian</h3>
+                <p>La mayor ventaja de Bitbucket:</p>
+                <ul>
+                    <li><strong>Jira:</strong> Vincular commits y pull requests directamente a tareas</li>
+                    <li><strong>Trello:</strong> Integración para gestión de proyectos</li>
+                    <li><strong>Confluence:</strong> Documentación conectada con el código</li>
+                </ul>
+                
+                <h3>CI/CD con Bitbucket Pipelines</h3>
+                <p>Herramienta de Integración Continua y Entrega Continua incluida:</p>
+                <ul>
+                    <li>Automatización de construcción, prueba y despliegue</li>
+                    <li>Configuración mediante archivo <code>bitbucket-pipelines.yml</code></li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Bitbucket es una solución robusta y segura, ideal para equipos y empresas que valoran los repositorios privados y la integración con herramientas de gestión de proyectos.</p>
+        </footer>
+    </div>
+</body>
+</html>
